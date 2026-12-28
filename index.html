@@ -32,7 +32,13 @@
   footer{border-top:1px solid var(--line);padding:22px 18px 40px;text-align:center;color:var(--muted);font-size:13px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:1}
-  details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+  details summary{cursor:pointer;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px}
+  details summary::-webkit-details-marker{display:none}
+  details.card summary h3{margin:0}
+  details summary::after{content:"+";flex:0 0 32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:22px;line-height:30px;text-align:center;font-weight:400}
+  details[open]>summary::after{content:"\2013"}
+  details .in{padding-top:8px}
+  summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}
   @media(min-width:640px){.ask{grid-template-columns:1fr 1fr 1fr}}
 </style>
 <header>
@@ -120,66 +126,58 @@
 
 <section id="cards">
   <h2>Prompt cards</h2>
-  <p class="lead">Tap <b>Copy</b>, paste into your assistant, then change the numbers in brackets to your own.</p>
+  <p class="lead">Tap a card to open it. Tap <b>Copy</b>, paste into your assistant, then change the numbers in brackets to your own.</p>
 
-  <div class="card">
-    <h3>1. The grocery plan</h3>    <div class="prompt" id="p1">I have [$300] a month for groceries for [1] person. I eat out about [once] a week. I already have [rice, beans, and frozen vegetables] at home. Build a weekly plan that stays under my total, show me where I am most likely to overspend, and give me two ways to cut [$25] a month if I need to.</div>
+  <details class="card"><summary><h3>1. The grocery plan</h3></summary><div class="in">    <div class="prompt" id="p1">I have [$300] a month for groceries for [1] person. I eat out about [once] a week. I already have [rice, beans, and frozen vegetables] at home. Build a weekly plan that stays under my total, show me where I am most likely to overspend, and give me two ways to cut [$25] a month if I need to.</div>
     <button class="btn alt" data-copy="p1">Copy</button>
     <p class="verify"><b>Keep testing:</b> add up the weeks yourself. Does the month land under your number?</p>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h3>2. The car offer</h3>    <div class="prompt" id="p2">A dealer is offering me an [$18,500] car with [$0] down, [72] months at [12%] APR, plus a [$1,800] extended warranty rolled into the loan. My take-home pay is [$3,400] a month and my rent is [$1,250]. Give me the monthly payment, the total I would pay over the life of the loan, three risks in this deal, and five questions to ask before I sign anything.</div>
+  <details class="card"><summary><h3>2. The car offer</h3></summary><div class="in">    <div class="prompt" id="p2">A dealer is offering me an [$18,500] car with [$0] down, [72] months at [12%] APR, plus a [$1,800] extended warranty rolled into the loan. My take-home pay is [$3,400] a month and my rent is [$1,250]. Give me the monthly payment, the total I would pay over the life of the loan, three risks in this deal, and five questions to ask before I sign anything.</div>
     <button class="btn alt" data-copy="p2">Copy</button>
     <p class="verify"><b>Keep testing:</b> run $20,300 ($18,500 car plus the $1,800 warranty) at 12% for 72 months in the <a href="https://www.calculator.net/loan-calculator.html" target="_blank" rel="noopener">loan calculator</a>. Expected: about $397 a month, about $28,600 total. Follow-up to ask: "What changes if I skip the warranty?"</p>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h3>3. The letter</h3>    <div class="prompt" id="p3">Explain this letter to me in plain English. What is it asking me to do, by what date, and what happens if I do nothing? What three questions should I ask when I call the number on it?
+  <details class="card"><summary><h3>3. The letter</h3></summary><div class="in">    <div class="prompt" id="p3">Explain this letter to me in plain English. What is it asking me to do, by what date, and what happens if I do nothing? What three questions should I ask when I call the number on it?
 
 [Paste the text of the letter here, or attach a photo with your name, address, and account number covered.]</div>
     <button class="btn alt" data-copy="p3">Copy</button>
     <p class="verify"><b>Keep testing:</b> call the number printed on the letter itself, never one that arrives by text. A sample letter for practice is below.</p>
-  </div>
+  </div></details>
 
-  <div class="card">
-    <h3>4. The message</h3>    <div class="prompt" id="p4">Is this message likely a scam? List the signs and tell me what to do.
+  <details class="card"><summary><h3>4. The message</h3></summary><div class="in">    <div class="prompt" id="p4">Is this message likely a scam? List the signs and tell me what to do.
 
 Message: "Hi Mom, this is my new number. I am in trouble and need $400 on a gift card tonight. Please do not call, I cannot talk right now."</div>
     <button class="btn alt" data-copy="p4">Copy</button>
     <p class="verify"><b>Keep testing:</b> urgency plus secrecy plus gift cards or codes equals a scam. Hang up and call the person on the number you already have.</p>
-  </div>
+  </div></details>
 
 
-  <div class="card">
-    <h3>5. The statement (this week)</h3>
+  <details class="card"><summary><h3>5. The statement (this week)</h3></summary><div class="in">
         <div class="prompt" id="p7">Explain this to me in plain English: [paste one line from a pay stub, a 401(k) or retirement plan notice, or a savings account statement, with your name and account number removed]. What does it mean for me, what is one question I should ask my HR office or my bank, and what would change if I moved [$50] a month toward it?</div>
     <button class="btn alt" data-copy="p7">Copy</button>
     <p class="verify"><b>Keep testing:</b> take the one question to the person who administers the account.</p>
-  </div>
+  </div></details>
 
 
-  <div class="card">
-    <h3>6. Time on your side (this week)</h3>
+  <details class="card"><summary><h3>6. Time on your side (this week)</h3></summary><div class="in">
         <div class="prompt" id="p9">I am [___] years old. Show me, in a simple table, what [$50] a month becomes by age 65 at 4 percent, 7 percent, and 10 percent a year. Then show me the Rule of 72 for each rate: how many years until the money doubles, and how many doublings I have left. Explain it the way you would to a friend.</div>
     <button class="btn alt" data-copy="p9">Copy</button>
     <p class="verify"><b>Keep testing:</b> check one row in a compound interest calculator (<a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" target="_blank" rel="noopener">investor.gov</a>, from the SEC).</p>
-  </div>
+  </div></details>
 
-  <div class="card" style="background:#fff;border:2px solid var(--gold)">
-    <h3>Your turn: the template</h3>
+  <details class="card" style="background:#fff;border:2px solid var(--gold)"><summary><h3>Your turn: the template</h3></summary><div class="in">
     <div class="prompt" id="p5">Here is my situation: [the facts, in round numbers, and what I will not touch]. I am deciding whether to [the decision] by [when]. Give me three options, the risk of each, the questions I should ask before deciding, and what you might be wrong about.</div>
     <button class="btn alt" data-copy="p5">Copy</button>
     <p class="verify"><b>Keep testing:</b> write down the one fact you will verify tomorrow and the one person you will bring the result to.</p>
-  </div>
+  </div></details>
 </section>
 
 <section id="practice">
   <h2>Practice materials</h2>
-  <p class="lead">Fictional documents for the exercises. Copy and paste them into your assistant.</p>
+  <p class="lead">A fictional letter for the exercises. Tap to open it, then copy and paste it into your assistant.</p>
 
-  <div class="card">
-    <h3>Sample letter (fictional)</h3>
+  <details class="card"><summary><h3>Sample letter (fictional)</h3></summary><div class="in">
     <div class="prompt letter" id="p6">NORTHGATE RECOVERY SERVICES, LLC
 P.O. Box 4410, Wilmington, DE 19899
 
@@ -199,7 +197,7 @@ What else can you do? Write to ask for the name and address of the original cred
 Contact us: (302) 555-0148, Monday to Friday, 9 am to 6 pm ET.</div>
     <button class="btn alt" data-copy="p6">Copy the letter</button>
     <p class="small">Modeled on the validation notice format collectors are required to send. What to notice: the dispute deadline, the amount, the original creditor, and the sentence about what happens if you do nothing.</p>
-  </div>
+  </div></details>
 
   <div class="card">
     <h3>Loan calculator</h3>
@@ -213,19 +211,19 @@ Contact us: (302) 555-0148, Monday to Friday, 9 am to 6 pm ET.</div>
 
 <section id="help">
   <h2>Verify, and get a human</h2>
-  <p class="lead">The assistant prepares you for these conversations. It does not replace them.</p>
-  <div class="card"><h3>Know your rights</h3>
+  <p class="lead">The assistant prepares you for these conversations. It does not replace them. Tap a card to open it.</p>
+  <details class="card"><summary><h3>Know your rights</h3></summary><div class="in">
     <b>Before you sign a loan:</b> the lender must show the APR and total finance charge in writing (Truth in Lending Act).<br>
     <b>Debt collector:</b> must send a written notice; you get at least 30 days to dispute (Fair Debt Collection Practices Act).<br>
     <b>Credit card error:</b> dispute in writing within 60 days of the statement (Fair Credit Billing Act).<br>
     <b>Identity theft worry:</b> a credit freeze at all three bureaus is free.<br>
     <b>Buying a car:</b> there is generally no 3-day right to cancel once you sign at the dealer.<br>
-    <span class="small">General information, not legal advice.</span></div>
-  <div class="card"><h3>Free nonprofit credit counseling</h3><a href="https://www.nfcc.org" target="_blank" rel="noopener">nfcc.org</a> or (800) 388-2227. Budget review, debt plans, housing counseling.</div>
-  <div class="card"><h3>Your credit report, free</h3><a href="https://www.annualcreditreport.com" target="_blank" rel="noopener">annualcreditreport.com</a>. The only site authorized by federal law. Weekly access from all three bureaus.</div>
-  <div class="card"><h3>Consumer Financial Protection Bureau</h3><a href="https://www.consumerfinance.gov" target="_blank" rel="noopener">consumerfinance.gov</a>. Plain-language guides on debt collection, auto loans, and credit. File a complaint about a company.</div>
-  <div class="card"><h3>Report a scam</h3><a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener">reportfraud.ftc.gov</a>. For bank alerts: call the number on the back of your card. For a relative in trouble: call them on the number you already have.</div>
-  <div class="card"><h3>Enon Financial Ministry</h3>Financial Fridays run monthly. Announcements come by email and on the screens. Bring the question the assistant helped you sharpen.</div>
+    <span class="small">General information, not legal advice.</span></div></details>
+  <details class="card"><summary><h3>Free nonprofit credit counseling</h3></summary><div class="in"><a href="https://www.nfcc.org" target="_blank" rel="noopener">nfcc.org</a> or (800) 388-2227. Budget review, debt plans, housing counseling.</div></details>
+  <details class="card"><summary><h3>Your credit report, free</h3></summary><div class="in"><a href="https://www.annualcreditreport.com" target="_blank" rel="noopener">annualcreditreport.com</a>. The only site authorized by federal law. Weekly access from all three bureaus.</div></details>
+  <details class="card"><summary><h3>Consumer Financial Protection Bureau</h3></summary><div class="in"><a href="https://www.consumerfinance.gov" target="_blank" rel="noopener">consumerfinance.gov</a>. Plain-language guides on debt collection, auto loans, and credit. File a complaint about a company.</div></details>
+  <details class="card"><summary><h3>Report a scam</h3></summary><div class="in"><a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener">reportfraud.ftc.gov</a>. For bank alerts: call the number on the back of your card. For a relative in trouble: call them on the number you already have.</div></details>
+  <details class="card"><summary><h3>Enon Financial Ministry</h3></summary><div class="in">Financial Fridays run monthly. Announcements come by email and on the screens. Bring the question the assistant helped you sharpen.</div></details>
 </section>
 
 <section id="survey">
